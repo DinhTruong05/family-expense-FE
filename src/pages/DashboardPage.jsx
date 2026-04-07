@@ -1,127 +1,73 @@
-import { useEffect, useState } from "react";
-import { transactionApi } from "../api/transactionApi";
-import { categoryApi } from "../api/categoryApi";
+import { Link } from "react-router-dom";
+import "../style/DashboardPage.css";
 
-export default function TransactionPage() {
-  const [transactions, setTransactions] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [form, setForm] = useState({
-    amount: "",
-    note: "",
-    type: "EXPENSE",
-    transactionDate: "",
-    categoryId: "",
-  });
-
-  const loadData = async () => {
-    try {
-      const [transData, cateData] = await Promise.all([
-        transactionApi.getAll(),
-        categoryApi.getAll(),
-      ]);
-      setTransactions(transData);
-      setCategories(cateData);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    loadData();
-  }, []);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      await transactionApi.create({
-        ...form,
-        amount: Number(form.amount),
-        categoryId: Number(form.categoryId),
-      });
-      setForm({
-        amount: "",
-        note: "",
-        type: "EXPENSE",
-        transactionDate: "",
-        categoryId: "",
-      });
-      loadData();
-    } catch (error) {
-      console.error(error);
-      alert("Tạo giao dịch thất bại");
-    }
-  };
-
-  const handleDelete = async (id) => {
-    try {
-      await transactionApi.delete(id);
-      setTransactions((prev) => prev.filter((item) => item.id !== id));
-    } catch (error) {
-      console.error(error);
-      alert("Xóa thất bại");
-    }
-  };
-
-  const filteredCategories = categories.filter((c) => c.type === form.type);
+export default function DashboardPage() {
+  const hasToken = Boolean(localStorage.getItem("token"));
 
   return (
-    <div>
-      <h2>Quản lý thu chi</h2>
+    <div className="dashboard-shell">
+      <div className="dashboard-glow dashboard-glow-left" />
+      <div className="dashboard-glow dashboard-glow-right" />
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="number"
-          placeholder="Số tiền"
-          value={form.amount}
-          onChange={(e) => setForm({ ...form, amount: e.target.value })}
-        />
+      <main className="dashboard-container">
+        <section className="dashboard-hero fade-in-up">
+          <p className="dashboard-eyebrow">Personal Finance Console</p>
+          <h1>Quản lý dòng tiền theo cách trực quan và rõ ràng.</h1>
+          <p className="dashboard-lead">
+            Ghi lại thu chi nhanh, lọc theo danh mục, và theo dõi biến động tài
+            chính mỗi ngày trong một không gian gọn gàng.
+          </p>
 
-        <input
-          type="text"
-          placeholder="Ghi chú"
-          value={form.note}
-          onChange={(e) => setForm({ ...form, note: e.target.value })}
-        />
+          <div className="dashboard-actions">
+            <Link
+              to={hasToken ? "/transactions" : "/login"}
+              className="btn btn-primary"
+            >
+              {hasToken ? "Vào trang giao dịch" : "Bắt đầu ngay"}
+            </Link>
+            {!hasToken && (
+              <Link to="/register" className="btn btn-outline">
+                Tạo tài khoản mới
+              </Link>
+            )}
+          </div>
+        </section>
 
-        <select
-          value={form.type}
-          onChange={(e) =>
-            setForm({ ...form, type: e.target.value, categoryId: "" })
-          }
-        >
-          <option value="EXPENSE">Chi</option>
-          <option value="INCOME">Thu</option>
-        </select>
+        <section className="dashboard-grid">
+          <article className="dashboard-card fade-in-up delay-1">
+            <h3>Giao dịch</h3>
+            <p>Tạo, theo dõi và xóa giao dịch chỉ trong vài thao tác.</p>
+            <Link to="/transactions">Đi đến giao dịch</Link>
+          </article>
 
-        <input
-          type="date"
-          value={form.transactionDate}
-          onChange={(e) => setForm({ ...form, transactionDate: e.target.value })}
-        />
+          <article className="dashboard-card fade-in-up delay-2">
+            <h3>Xác thực</h3>
+            <p>Đăng nhập bảo mật để đồng bộ dữ liệu cá nhân của bạn.</p>
+            <Link to="/login">Đăng nhập</Link>
+          </article>
 
-        <select
-          value={form.categoryId}
-          onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-        >
-          <option value="">-- Chọn category --</option>
-          {filteredCategories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+          <article className="dashboard-card fade-in-up delay-3">
+            <h3>Khởi tạo</h3>
+            <p>Đăng ký tài khoản mới để bắt đầu quản lý tài chính.</p>
+            <Link to="/register">Đăng ký</Link>
+          </article>
+        </section>
 
-        <button type="submit">Thêm giao dịch</button>
-      </form>
-
-      <hr />
-
-      {transactions.map((item) => (
-        <div key={item.id}>
-          <b>{item.categoryName}</b> - {item.amount} - {item.type} - {item.transactionDate}
-          <button onClick={() => handleDelete(item.id)}>Xóa</button>
-        </div>
-      ))}
+        <section className="dashboard-stats fade-in-up delay-2">
+          <div>
+            <strong>24/7</strong>
+            <span>Theo dõi mọi lúc</span>
+          </div>
+          <div>
+            <strong>1 Click</strong>
+            <span>Thêm giao dịch tức thì</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Tập trung vào dữ liệu của bạn</span>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

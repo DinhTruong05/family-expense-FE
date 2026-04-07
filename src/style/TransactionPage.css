@@ -1,0 +1,421 @@
+.transaction-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 11% 14%, rgba(217, 137, 88, 0.3), transparent 35%),
+    radial-gradient(circle at 87% 9%, rgba(77, 122, 95, 0.26), transparent 34%),
+    linear-gradient(135deg, #fff9f1 0%, #f8efdf 44%, #f3fcf3 100%);
+  color: var(--family-ink-900);
+}
+
+.transaction-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(77, 122, 95, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.42;
+}
+
+.transaction-glow {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(52px);
+}
+
+.transaction-glow-left {
+  top: 5rem;
+  left: -4rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: rgba(217, 137, 88, 0.32);
+}
+
+.transaction-glow-right {
+  top: 16rem;
+  right: -5rem;
+  width: 14rem;
+  height: 14rem;
+  background: rgba(77, 122, 95, 0.28);
+}
+
+.transaction-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.8rem 1.2rem 3rem;
+}
+
+.transaction-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.transaction-eyebrow {
+  display: inline-flex;
+  margin: 0;
+  padding: 0.32rem 0.85rem;
+  border: 1px solid var(--family-card-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--family-leaf-700);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+
+.transaction-header h1 {
+  margin: 0.62rem 0 0.8rem;
+  font-size: clamp(2rem, 5vw, 3.15rem);
+  line-height: 1.17;
+}
+
+.transaction-lead {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--family-ink-700);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.transaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.transaction-logout {
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.72rem 1.12rem;
+  border-radius: 999px;
+  border: 1px solid var(--family-card-border);
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--family-ink-900);
+  background: rgba(255, 255, 255, 0.82);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--family-shadow-soft);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.transaction-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.82rem;
+  margin-top: 1.4rem;
+}
+
+.transaction-stats article {
+  border: 1px dashed rgba(111, 91, 72, 0.32);
+  border-radius: var(--family-radius-md);
+  padding: 0.95rem 1rem;
+  background: rgba(255, 252, 245, 0.74);
+}
+
+.transaction-stats span {
+  display: block;
+  color: var(--family-ink-700);
+  font-size: 0.92rem;
+}
+
+.transaction-stats strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.52rem;
+  color: var(--family-leaf-700);
+}
+
+.transaction-charts {
+  margin-top: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.transaction-chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.transaction-chart-head h2 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.transaction-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--family-ink-500);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-dot {
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 999px;
+}
+
+.legend-dot.income {
+  background: #4d7a5f;
+}
+
+.legend-dot.expense {
+  background: #c25c4e;
+}
+
+.transaction-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+  gap: 0.55rem;
+  align-items: end;
+  min-height: 220px;
+  padding: 0.72rem 0.2rem 0.2rem;
+  border-radius: 12px;
+  background:
+    linear-gradient(to top, rgba(111, 91, 72, 0.12) 1px, transparent 1px) 0 0 /
+      100% 25%,
+    rgba(255, 255, 255, 0.45);
+}
+
+.transaction-chart-daily {
+  grid-template-columns: repeat(14, minmax(44px, 1fr));
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+}
+
+.transaction-chart-group {
+  min-width: 0;
+}
+
+.transaction-chart-bars {
+  height: 170px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.22rem;
+}
+
+.transaction-chart-bar {
+  width: 0.74rem;
+  min-height: 0;
+  border-radius: 999px 999px 0 0;
+  transition: height 0.35s ease;
+}
+
+.transaction-chart-bar.income {
+  background: linear-gradient(180deg, #78b089 0%, #4d7a5f 100%);
+}
+
+.transaction-chart-bar.expense {
+  background: linear-gradient(180deg, #e8a287 0%, #c25c4e 100%);
+}
+
+.transaction-chart-label {
+  margin: 0.38rem 0 0;
+  text-align: center;
+  color: var(--family-ink-500);
+  font-size: 0.77rem;
+  white-space: nowrap;
+}
+
+.transaction-grid {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1rem;
+}
+
+.transaction-card {
+  border: 1px solid var(--family-card-border);
+  border-radius: var(--family-radius-lg);
+  background: var(--family-card);
+  box-shadow: var(--family-shadow-soft);
+  padding: 1.15rem;
+  backdrop-filter: blur(10px);
+}
+
+.transaction-card h2 {
+  margin: 0 0 0.95rem;
+  font-size: 1.24rem;
+}
+
+.transaction-form {
+  display: grid;
+  gap: 0.62rem;
+}
+
+.transaction-form label {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--family-ink-700);
+}
+
+.transaction-form input,
+.transaction-form select {
+  width: 100%;
+  min-height: 47px;
+  border: 1px solid var(--family-card-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.72rem 0.8rem;
+  font-size: 0.96rem;
+  color: var(--family-ink-900);
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus {
+  outline: none;
+  border-color: rgba(77, 122, 95, 0.72);
+  box-shadow: 0 0 0 3px rgba(77, 122, 95, 0.18);
+}
+
+.transaction-submit {
+  margin-top: 0.38rem;
+  width: 100%;
+  border: none;
+  border-radius: 13px;
+  padding: 0.8rem 1rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--family-leaf-600), var(--family-leaf-700));
+  box-shadow: var(--family-shadow-pop);
+  cursor: pointer;
+}
+
+.transaction-hint {
+  margin: 0.12rem 0 0.2rem;
+  color: var(--family-ink-500);
+  font-size: 0.89rem;
+}
+
+.transaction-hint a {
+  color: var(--family-leaf-700);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.transaction-hint a:hover {
+  text-decoration: underline;
+}
+
+.transaction-list-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 520px;
+  overflow: auto;
+  padding-right: 0.25rem;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: flex-start;
+  border: 1px solid var(--family-line-soft);
+  border-radius: 12px;
+  padding: 0.78rem 0.82rem;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.transaction-item-category {
+  margin: 0;
+  font-weight: 800;
+}
+
+.transaction-item-note {
+  margin: 0.2rem 0 0;
+  color: var(--family-ink-700);
+  font-size: 0.91rem;
+}
+
+.transaction-item-meta {
+  text-align: right;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.transaction-amount {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.transaction-amount.income {
+  color: #4d7a5f;
+}
+
+.transaction-amount.expense {
+  color: #c25c4e;
+}
+
+.transaction-item-meta span {
+  color: var(--family-ink-500);
+  font-size: 0.85rem;
+}
+
+.transaction-delete {
+  border: 1px solid rgba(194, 92, 78, 0.4);
+  border-radius: 999px;
+  padding: 0.26rem 0.66rem;
+  color: #b44f42;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.83rem;
+}
+
+.transaction-empty {
+  margin: 0;
+  color: var(--family-ink-700);
+}
+
+@media (max-width: 960px) {
+  .transaction-header {
+    flex-direction: column;
+  }
+
+  .transaction-stats,
+  .transaction-charts,
+  .transaction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-chart-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

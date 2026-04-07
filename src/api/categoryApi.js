@@ -1,13 +1,13 @@
 import axiosClient from "./axiosClient";
 
-export const authApi = {
-  register: async (data) => {
-    const res = await axiosClient.post("/auth/register", data);
+export const categoryApi = {
+  getAll: async () => {
+    const res = await axiosClient.get("/categories");
     return res.data;
   },
 
-  login: async (data) => {
-    const res = await axiosClient.post("/auth/login", data);
+  create: async (data) => {
+    const res = await axiosClient.post("/categories", data);
     return res.data;
   },
 };

@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --family-cream-50: #fffdf8;
+  --family-cream-100: #fff8ee;
+  --family-cream-200: #f9efdd;
+  --family-ink-900: #2d2a26;
+  --family-ink-700: #4d4a45;
+  --family-ink-500: #6c665f;
+  --family-leaf-600: #4d7a5f;
+  --family-leaf-700: #3d644d;
+  --family-peach-500: #d98958;
+  --family-peach-300: #efbe97;
+  --family-card: rgba(255, 255, 255, 0.86);
+  --family-card-border: rgba(112, 92, 72, 0.18);
+  --family-line-soft: rgba(112, 92, 72, 0.14);
+  --family-shadow-soft: 0 14px 28px rgba(106, 74, 52, 0.13);
+  --family-shadow-pop: 0 18px 42px rgba(86, 119, 94, 0.2);
+  --family-radius-xl: 24px;
+  --family-radius-lg: 18px;
+  --family-radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--family-ink-900);
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  background: var(--family-cream-50);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Lora", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: riseUp 0.65s ease forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.08s;
+}
+
+.delay-2 {
+  animation-delay: 0.16s;
+}
+
+.delay-3 {
+  animation-delay: 0.24s;
+}
+
+@keyframes riseUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(77, 122, 95, 0.35);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(249, 239, 221, 0.35);
+}

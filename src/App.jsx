@@ -1,3 +1,5 @@
+import Approuter from "./router/Approuter";
+
 export default function App() {
-  return <div>Payment App</div>
+  return <Approuter />;
 }
